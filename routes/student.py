@@ -4,6 +4,17 @@ from models import Student
 # Blueprintの作成
 student_bp = Blueprint('student', __name__, url_prefix='/students')
 
+# 学年の入力エラー
+ERROR_GRADE = '学年は1〜4年を選択してください。'
+
+def _parse_grade(grade_raw):
+    try:
+        grade = int(grade_raw)
+    except (TypeError, ValueError):
+        return None
+    if not (1 <= grade <= 4):
+        return None
+    return grade
 
 @student_bp.route('/')
 def list():
@@ -19,7 +30,17 @@ def add():
     
     if request.method == 'POST':
         name = request.form['name']
-        grade = request.form['grade']
+        grade_raw = request.form['grade']
+        grade = _parse_grade(grade_raw)
+
+        if grade is None:
+            return render_template(
+                'student_add.html',
+                error=ERROR_GRADE,
+                name=name,
+                grade=grade_raw,
+            )
+
         Student.create(name=name, grade=grade)
         return redirect(url_for('student.list'))
     
