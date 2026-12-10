@@ -1,9 +1,9 @@
 from peewee import Model, CharField, IntegerField
 from .db import db
 
-class User(Model):
+class Student(Model):
     name = CharField()
-    age = IntegerField()
+    grade = IntegerField()
 
     class Meta:
         database = db
