@@ -9,24 +9,24 @@
     <h1>{{ title }}</h1>
     <ul class="breadcrumb">
         <li><a href="{{ url_for('index') }}">HOME</a></li>
-        <li><a href="{{ url_for('user.list') }}">ユーザー一覧</a></li>
+        <li><a href="{{ url_for('student.list') }}">学生一覧</a></li>
     </ul>
 
-    <a href="{{ url_for('user.add') }}">新規ユーザー追加</a>
+    <a href="{{ url_for('student.add') }}">新規学生追加</a>
     <table>
         <thead>
             <tr>
                 <th>&nbsp;</th>
                 <th>名前</th>
-                <th>年齢</th>
+                <th>学年</th>
             </tr>
         </thead>
         <tbody>
-            {% for user in items %}
+            {% for student in items %}
             <tr>
-                <td><a href="{{ url_for('user.edit', user_id=user.id) }}">編集</a></td>
-                <td>{{ user.name }}</td>
-                <td>{{ user.age }}</td>
+                <td><a href="{{ url_for('student.edit', student_id=student.id) }}">編集</a></td>
+                <td>{{ student.name }}</td>
+                <td>{{ student.grade }}</td>
             </tr>
             {% endfor %}
         </tbody>

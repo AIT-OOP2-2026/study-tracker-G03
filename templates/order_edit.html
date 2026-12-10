@@ -14,10 +14,10 @@
     </ul>
 
     <form action="{{ url_for('order.edit', order_id=order.id) }}" method="post">
-        <label>ユーザー: 
-            <select name="user_id" required>
-                {% for user in users %}
-                    <option value="{{ user.id }}" {% if order.user.id == user.id %}selected{% endif %}>{{ user.name }}</option>
+        <label>学生: 
+            <select name="student_id" required>
+                {% for student in students %}
+                    <option value="{{ student.id }}" {% if order.student.id == student.id %}selected{% endif %}>{{ student.name }}</option>
                 {% endfor %}
             </select>
         </label><br>

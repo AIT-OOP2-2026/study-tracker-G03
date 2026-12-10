@@ -14,10 +14,10 @@
     </ul>
     
     <form action="{{ url_for('order.add') }}" method="post">
-        <label>ユーザー: 
-            <select name="user_id" required>
-                {% for user in users %}
-                    <option value="{{ user.id }}">{{ user.name }}</option>
+        <label>学生: 
+            <select name="student_id" required>
+                {% for student in students %}
+                    <option value="{{ student.id }}">{{ student.name }}</option>
                 {% endfor %}
             </select>
         </label><br>
