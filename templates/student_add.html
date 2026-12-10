@@ -15,7 +15,11 @@
 
     <form action="{{ url_for('student.add') }}" method="post">
         <label>名前: <input type="text" name="name" required></label><br>
-        <label>学年: <input type="number" name="grade" required></label><br>
+        <label>学年:
+        <input type="number" name="grade" min="1" max="4" step="1" required
+               oninput="this.setCustomValidity(this.validity.rangeUnderflow || this.validity.rangeOverflow || this.validity.stepMismatch ? '学年は1〜4年を選択してください。' : '')"
+               oninvalid="this.setCustomValidity('学年は1〜4年を選択してください。')">
+    </label><br>
         <button type="submit">追加</button>
     </form>
 </body>
