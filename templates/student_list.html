@@ -19,6 +19,7 @@
                 <th>&nbsp;</th>
                 <th>名前</th>
                 <th>学年</th>
+                <th>&nbsp;</th>
             </tr>
         </thead>
         <tbody>
@@ -27,6 +28,12 @@
                 <td><a href="{{ url_for('student.edit', student_id=student.id) }}">編集</a></td>
                 <td>{{ student.name }}</td>
                 <td>{{ student.grade }}</td>
+                <td>
+                    <form action="{{ url_for('student.delete', student_id=student.id) }}" method="post" style="display:inline;"
+                    onsubmit="return confirm('{{ student.name }}さんを削除しますか？');">
+                    <button type="submit">削除</button>
+                    </form>
+                </td>
             </tr>
             {% endfor %}
         </tbody>
