@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>学習記録編集</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
+</head>
+<body>
+    <h1>学習記録を編集</h1>
+    <ul class="breadcrumb">
+        <li><a href="{{ url_for('index') }}">HOME</a></li>
+        <li><a href="{{ url_for('study_log.list') }}">学習記録一覧</a></li>
+        <li>学習記録の編集</li>
+    </ul>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    {% if not students or not subjects %}
+        <p>先に学生と科目を登録してください</p>
+    {% else %}
+        <form action="{{ url_for('study_log.edit', study_log_id=study_log.id) }}" method="post">
+            <label>学生: 
+                <select name="student_id" required>
+                    {% for student in students %}
+                        <option value="{{ student.id }}" {% if student_id == student.id|string %}selected{% endif %}>{{ student.name }}</option>
+                    {% endfor %}
+                </select>
+            </label><br>
+            <label>科目: 
+                <select name="subject_id" required>
+                    {% for subject in subjects %}
+                        <option value="{{ subject.id }}" {% if subject_id == subject.id|string %}selected{% endif %}>{{ subject.name }}</option>
+                    {% endfor %}
+                </select>
+            </label><br>
+            <label>学習時間（分）: 
+                <input type="number" name="minutes" min="1" step="1" value="{{ minutes }}" required>
+            </label><br>
+            <label>学習日時: 
+                <input type="datetime-local" name="studied_at" value="{{ studied_at }}" required>
+            </label><br>
+            <button type="submit">保存</button>
+        </form>
+    {% endif %}
+</body>
+</html>
