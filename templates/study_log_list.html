@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>データ一覧</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
+</head>
+<body>
+    <h1>{{ title }}</h1>
+    <ul class="breadcrumb">
+        <li><a href="{{ url_for('index') }}">HOME</a></li>
+        <li><a href="{{ url_for('study_log.list') }}">学習記録一覧</a></li>
+    </ul>
+
+    <a href="{{ url_for('study_log.add') }}">新規学習記録追加</a>
+    <table>
+        <thead>
+            <tr>
+                <th> </th>
+                <th>学生</th>
+                <th>科目</th>
+                <th>学習時間（分）</th>
+                <th>学習日時</th>
+                <th> </th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for study_log in items %}
+            <tr>
+                <td><a href="{{ url_for('study_log.edit', study_log_id=study_log.id) }}">編集</a></td>
+                <td>{{ study_log.student.name }}</td>
+                <td>{{ study_log.subject.name }}</td>
+                <td>{{ study_log.minutes }}</td>
+                <td>{{ study_log.studied_at.strftime('%Y-%m-%d %H:%M') if study_log.studied_at else '' }}</td>
+                <td>
+                    <form action="{{ url_for('study_log.delete', study_log_id=study_log.id) }}" method="post" style="display:inline;"
+                    onsubmit="return confirm('この学習記録を削除しますか？');">
+                        <button type="submit">削除</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
