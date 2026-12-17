@@ -1,0 +1,16 @@
+<section>
+    <h2>今月の学生別学習時間 TOP3</h2>
+    <p>対象年月：{{ student_stats.period }}</p>
+
+    {% if student_stats.record_count == 0 %}
+        <p>今月の学習記録がありません</p>
+    {% else %}
+        <div style="max-width: 700px;">
+            <canvas id="student-study-chart"></canvas>
+        </div>
+    {% endif %}
+
+    <script>
+        const studentChartData = {{ student_stats | tojson }};
+    </script>
+</section>
