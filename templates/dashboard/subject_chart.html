@@ -1,5 +1,6 @@
 <section class="dashboard-card subject-chart-card">
   <h2>今月の科目別学習時間</h2>
+  <p>対象年月：{{ subject_stats.period }}</p>
 
   {% if not subject_stats or subject_stats.record_count == 0 %}
     <p class="empty-message">今月の学習記録がありません</p>
