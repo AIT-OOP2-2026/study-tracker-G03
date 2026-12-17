@@ -1,6 +1,7 @@
 from flask import Flask, render_template
 from models import initialize_database
 from routes import blueprints
+from services.student_stats import get_student_stats
 
 app = Flask(__name__)
 
@@ -14,7 +15,8 @@ for blueprint in blueprints:
 # ホームページのルート
 @app.route('/')
 def index():
-    return render_template('index.html')
+    student_stats = get_student_stats()
+    return render_template('index.html', student_stats=student_stats)
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=8080, debug=True)
