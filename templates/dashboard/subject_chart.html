@@ -1,0 +1,12 @@
+<section class="dashboard-card subject-chart-card">
+  <h2>今月の科目別学習時間</h2>
+
+  {% if not subject_stats or subject_stats.record_count == 0 %}
+    <p class="empty-message">今月の学習記録がありません</p>
+  {% else %}
+    <div class="chart-box">
+      <canvas id="subject-study-chart"></canvas>
+    </div>
+    <script id="subject-chart-data" type="application/json">{{ subject_stats | tojson }}</script>
+  {% endif %}
+</section>
