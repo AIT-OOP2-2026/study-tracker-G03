@@ -38,8 +38,8 @@
             <label>学習時間（分）: 
                 <input type="number" name="minutes" min="1" step="1" value="{{ minutes }}" required>
             </label><br>
-            <label>学習日時: 
-                <input type="datetime-local" name="studied_at" value="{{ studied_at }}" required>
+            <label>学習日: 
+                <input type="date" name="studied_at" value="{{ studied_at }}" required>
             </label><br>
             <button type="submit">保存</button>
         </form>

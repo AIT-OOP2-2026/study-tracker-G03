@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>科目一覧</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
+</head>
+<body>
+    <h1>{{ title }}</h1>
+    <ul class="breadcrumb">
+        <li><a href="{{ url_for('index') }}">HOME</a></li>
+        <li>科目一覧</li>
+    </ul>
+    {% if error %}<p style="color: red;">{{ error }}</p>{% endif %}
+    <a href="{{ url_for('subject.add') }}">新規科目追加</a>
+    <table>
+        <thead><tr><th>編集</th><th>科目名</th><th>分類</th><th>削除</th></tr></thead>
+        <tbody>
+        {% for subject in items %}
+            <tr>
+                <td><a href="{{ url_for('subject.edit', subject_id=subject.id) }}">編集</a></td>
+                <td>{{ subject.name }}</td>
+                <td>{{ subject.category }}</td>
+                <td>
+                    <form action="{{ url_for('subject.delete', subject_id=subject.id) }}" method="post"
+                            onsubmit="return confirm('この科目を削除しますか？');">
+                        <button type="submit">削除</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
