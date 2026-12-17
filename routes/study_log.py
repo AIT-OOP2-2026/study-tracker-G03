@@ -1,6 +1,6 @@
 from flask import Blueprint, render_template, request, redirect, url_for
 from models import StudyLog, Student, Subject
-from datetime import datetime
+from datetime import date
 
 # Blueprintの作成
 study_log_bp = Blueprint('study_log', __name__, url_prefix='/study_logs')
@@ -33,13 +33,13 @@ def _validate_study_log(student_id_raw, subject_id_raw, minutes_raw, studied_at_
     if minutes is None or minutes < 1:
         return None, None, None, None, '学習時間は1以上の整数で入力してください。'
 
-    # 学習日時の変換確認
+    # 学習日の変換確認
     if not studied_at_raw:
-        return None, None, None, None, '学習日時を入力してください。'
+        return None, None, None, None, '学習日を入力してください。'
     try:
-        studied_at = datetime.fromisoformat(studied_at_raw)
+        studied_at = date.fromisoformat(studied_at_raw)
     except ValueError:
-        return None, None, None, None, '学習日時の形式が正しくありません。'
+        return None, None, None, None, '学習日の形式が正しくありません。'
 
     return student, subject, minutes, studied_at, None
 
@@ -135,7 +135,7 @@ def edit(study_log_id):
         student_id=str(study_log.student.id),
         subject_id=str(study_log.subject.id),
         minutes=study_log.minutes,
-        studied_at=study_log.studied_at.strftime('%Y-%m-%dT%H:%M') if study_log.studied_at else '',
+        studied_at=study_log.studied_at.strftime('%Y-%m-%d') if study_log.studied_at else '',
     )
 
 

@@ -20,7 +20,7 @@
                 <th>学生</th>
                 <th>科目</th>
                 <th>学習時間（分）</th>
-                <th>学習日時</th>
+                <th>学習日</th>
                 <th> </th>
             </tr>
         </thead>
@@ -31,7 +31,7 @@
                 <td>{{ study_log.student.name }}</td>
                 <td>{{ study_log.subject.name }}</td>
                 <td>{{ study_log.minutes }}</td>
-                <td>{{ study_log.studied_at.strftime('%Y-%m-%d %H:%M') if study_log.studied_at else '' }}</td>
+                <td>{{ study_log.studied_at.strftime('%Y-%m-%d') if study_log.studied_at else '' }}</td>
                 <td>
                     <form action="{{ url_for('study_log.delete', study_log_id=study_log.id) }}" method="post" style="display:inline;"
                     onsubmit="return confirm('この学習記録を削除しますか？');">

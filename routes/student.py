@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, request, redirect, url_for
-from models import Student
+from models import Student, StudyLog
 
 # Blueprintの作成
 student_bp = Blueprint('student', __name__, url_prefix='/students')
@@ -22,7 +22,7 @@ def list():
     # データ取得
     students = Student.select()
 
-    return render_template('student_list.html', title='学生一覧', items=students)
+    return render_template('student_list.html', title='学生一覧', items=students, error=request.args.get('error'))
 
 
 @student_bp.route('/add', methods=['GET', 'POST'])
@@ -68,9 +68,9 @@ def delete(student_id):
     if not student:
         return redirect(url_for('student.list'))
 
-    # ここに「学習記録があるか」の判定を入れる
-    # if student.study_records.exists():
-    #    return redirect(url_for('student.list', error='学習記録があるため削除できません。'))
-    
+    # この学生を参照する学習記録がある場合は削除しない
+    if StudyLog.select().where(StudyLog.student == student).exists():
+        return redirect(url_for('student.list', error='学習記録があるため削除できません。'))
+
     student.delete_instance()
     return redirect(url_for('student.list'))
