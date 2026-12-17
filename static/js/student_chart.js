@@ -27,6 +27,11 @@ document.addEventListener('DOMContentLoaded', () => {
         options: {
             indexAxis: 'y',
             responsive: true,
+            plugins: {
+                legend: {
+                    display: false,
+                },
+            },
             scales: {
                 x: {
                     beginAtZero: true,
