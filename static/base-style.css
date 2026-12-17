@@ -38,3 +38,66 @@ th {
   content: "";
 }
 
+.dashboard-body {
+  margin: 0;
+  background-color: #f7f8fa;
+  color: #222;
+}
+
+.dashboard-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.dashboard-sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  padding: 24px 20px;
+  background-color: #ffffff;
+  border-right: 1px solid #e2e6ec;
+}
+
+.dashboard-sidebar h1 {
+  margin: 0 0 20px;
+  font-size: 1.4rem;
+  line-height: 1.35;
+}
+
+.sidebar-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar-nav-list li + li {
+  margin-top: 12px;
+}
+
+.dashboard-main {
+  flex: 1;
+  padding: 24px;
+}
+
+.dashboard-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.dashboard-card {
+  background-color: #ffffff;
+  border: 1px solid #d8dee6;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.dashboard-card h2 {
+  margin: 0 0 16px;
+  font-size: 1.2rem;
+}
+
+.chart-box {
+  position: relative;
+  height: 300px;
+  width: 100%;
+}

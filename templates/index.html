@@ -1,24 +1,31 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <title>学習記録管理アプリ</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
+  <meta charset="UTF-8">
+  <title>学習記録管理アプリ</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
 </head>
-<body>
-    <h1>学習記録管理アプリ</h1>
-    <ul>
-      <li><a href="{{ url_for('student.list') }}">学生</a></li>
-      <li><a href="{{ url_for('subject.list') }}">科目</a></li>
-      <li><a href="{{ url_for('study_log.list') }}">学習記録</a></li>
-    </ul>
+<body class="dashboard-body">
+  <div class="dashboard-shell">
+    <aside class="dashboard-sidebar">
+      <h1>学習記録管理アプリ</h1>
+      <ul class="sidebar-nav-list">
+        <li><a href="{{ url_for('student.list') }}">学生</a></li>
+        <li><a href="{{ url_for('subject.list') }}">科目</a></li>
+        <li><a href="{{ url_for('study_log.list') }}">学習記録</a></li>
+      </ul>
+    </aside>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    {% include 'dashboard/student_chart.html' %}
-    <script src="{{ url_for('static', filename='js/student_chart.js') }}"></script>
+    <main class="dashboard-main">
+      <div class="dashboard-stack">
+        {% include 'dashboard/subject_chart.html' %}
+        {% include 'dashboard/student_chart.html' %}
+      </div>
+    </main>
+  </div>
 
-    {% include 'dashboard/subject_chart.html' %}
-    <script src="{{ url_for('static', filename='js/subject_chart.js') }}"></script>
-
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="{{ url_for('static', filename='js/subject_chart.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/student_chart.js') }}"></script>
 </body>
 </html>
